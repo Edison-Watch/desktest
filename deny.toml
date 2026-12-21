@@ -9,7 +9,10 @@ version = 2
 db-urls = ["https://github.com/rustsec/advisory-db"]
 yanked = "deny"
 # Every entry needs a reason; only add one for an advisory with no patched release.
-ignore = []
+ignore = [
+    # No patched release exists. Transitive via futures-util (async runtime stack).
+    "RUSTSEC-2026-0441", # pin-utils is unmaintained
+]
 
 [licenses]
 version = 2
